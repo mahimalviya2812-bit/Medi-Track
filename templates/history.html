@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}History - {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .history-filters {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        margin-bottom: var(--space-xl);
+    }
+
+    .history-filters .form-group {
+        margin-bottom: 0;
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .history-date-group {
+        margin-bottom: var(--space-xl);
+    }
+
+    .history-date-header {
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-sm);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .history-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--space-sm);
+        border: 1px solid var(--border-glass);
+        transition: transform var(--transition-fast);
+    }
+
+    .history-item:hover {
+        transform: translateX(4px);
+    }
+
+    .history-icon {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .history-details {
+        flex: 1;
+    }
+
+    .history-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text-primary);
+    }
+
+    .history-meta {
+        font-size: 0.78rem;
+        color: var(--text-tertiary);
+        margin-top: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="history-page">
+    <div class="page-header">
+        <h1 class="page-title">📋 Medicine History</h1>
+        <p class="page-subtitle">Track your medicine intake records</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card-flat">
+        <div class="history-filters">
+            <div class="form-group">
+                <label class="form-label" for="filter-start-date">From Date</label>
+                <input type="date" id="filter-start-date" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="filter-end-date">To Date</label>
+                <input type="date" id="filter-end-date" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="filter-action">Status</label>
+                <select id="filter-action" class="form-select">
+                    <option value="all">All</option>
+                    <option value="taken">✅ Taken</option>
+                    <option value="skipped">❌ Skipped</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- History List -->
+    <div id="history-list" style="margin-top: var(--space-lg);">
+        <div style="text-align: center; padding: 48px;">
+            <div class="spinner" style="margin: 0 auto;"></div>
+            <p class="text-muted mt-md">Loading history...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/history.js"></script>
+{% endblock %}

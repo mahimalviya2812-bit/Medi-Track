@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Extras - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div id="extras-page">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i data-lucide="sparkles" style="width:24px;height:24px;color:var(--secondary);"></i>
+            Health Extras
+        </h1>
+        <p class="page-subtitle">Additional tools to help you stay healthy</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-lg);">
+        <!-- Water Intake Tracker -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i data-lucide="droplets" style="width:18px;height:18px;color:#3b82f6;"></i>
+                    Water Intake
+                </h3>
+                <span class="badge badge-info">Today</span>
+            </div>
+            <div id="water-tracker">
+                <div style="text-align: center; padding: 24px;">
+                    <div class="spinner spinner-sm" style="margin: 0 auto;"></div>
+                    <p class="text-muted mt-sm">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i data-lucide="phone-call" style="width:18px;height:18px;color:var(--danger);"></i>
+                    Emergency Contacts
+                </h3>
+            </div>
+            <div id="emergency-contacts">
+                <div style="text-align: center; padding: 24px;">
+                    <div class="spinner spinner-sm" style="margin: 0 auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i data-lucide="lightbulb" style="width:18px;height:18px;color:var(--accent);"></i>
+                    Daily Health Tips
+                </h3>
+            </div>
+            <div id="health-tips-list">
+                <div style="text-align: center; padding: 24px;">
+                    <div class="spinner spinner-sm" style="margin: 0 auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/extras.js"></script>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}{% if edit_id %}Edit{% else %}Add{% endif %} Medicine - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div id="add-medicine-page">
+    <div class="page-header">
+        <a href="/medicines" class="btn btn-ghost btn-sm mb-md">
+            <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Back to Medicines
+        </a>
+        <h1 class="page-title form-page-title">
+            {% if edit_id %}
+            <i data-lucide="edit-3" style="width:24px;height:24px;color:var(--primary);"></i> Edit Medicine
+            {% else %}
+            <i data-lucide="pill" style="width:24px;height:24px;color:var(--primary);"></i> Add New Medicine
+            {% endif %}
+        </h1>
+        <p class="page-subtitle">Fill in the details below to {% if edit_id %}update{% else %}add{% endif %} your medicine</p>
+    </div>
+
+    <div class="card" style="max-width: 700px;">
+        <form id="medicine-form" {% if edit_id %}data-edit-id="{{ edit_id }}"{% endif %} novalidate>
+            <!-- Medicine Name -->
+            <div class="form-group" style="position: relative;">
+                <label class="form-label" for="med-name">Medicine Name *</label>
+                <div class="input-icon-wrapper">
+                    <span class="input-icon"><i data-lucide="pill"></i></span>
+                    <input type="text" id="med-name" class="form-input"
+                           placeholder="e.g., Paracetamol" required autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Dosage -->
+            <div class="form-group">
+                <label class="form-label" for="med-dosage">Dosage *</label>
+                <div class="input-icon-wrapper">
+                    <span class="input-icon"><i data-lucide="ruler"></i></span>
+                    <input type="text" id="med-dosage" class="form-input"
+                           placeholder="e.g., 500mg, 1 tablet, 5ml" required>
+                </div>
+            </div>
+
+            <!-- Type & Frequency -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label" for="med-type">Medicine Type *</label>
+                    <select id="med-type" class="form-select" required>
+                        <option value="">Select type</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="capsule">Capsule</option>
+                        <option value="syrup">Syrup</option>
+                        <option value="injection">Injection</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="med-frequency">Frequency *</label>
+                    <select id="med-frequency" class="form-select" required>
+                        <option value="once">Once Daily</option>
+                        <option value="twice">Twice Daily</option>
+                        <option value="thrice">Three Times Daily</option>
+                        <option value="custom">Custom (4 times)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Reminder Times -->
+            <div class="form-group">
+                <label class="form-label">Reminder Times *</label>
+                <div id="time-fields" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <!-- Dynamically generated -->
+                </div>
+            </div>
+
+            <!-- Date Range -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label" for="med-start-date">Start Date *</label>
+                    <input type="date" id="med-start-date" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="med-end-date">End Date (Optional)</label>
+                    <input type="date" id="med-end-date" class="form-input">
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+                <label class="form-label" for="med-notes">Notes (Optional)</label>
+                <textarea id="med-notes" class="form-input"
+                          placeholder="Take after meals, with warm water, etc." rows="3"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+                    {% if edit_id %}
+                    <i data-lucide="save" style="width:18px;height:18px;"></i> Save Changes
+                    {% else %}
+                    <i data-lucide="plus-circle" style="width:18px;height:18px;"></i> Add Medicine
+                    {% endif %}
+                </button>
+                <a href="/medicines" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/medicines.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const startDate = document.getElementById('med-start-date');
+        if (startDate && !startDate.value) {
+            startDate.value = new Date().toISOString().split('T')[0];
+        }
+    });
+</script>
+{% endblock %}

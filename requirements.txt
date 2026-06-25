@@ -1,0 +1,8 @@
+# MediTrack - Medicine Reminder & Adherence App
+# Python Dependencies
+
+flask==3.1.1
+firebase-admin==6.6.0
+python-dotenv==1.1.0
+requests==2.32.3
+gunicorn==23.0.0

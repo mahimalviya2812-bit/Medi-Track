@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Login - {{ app_name }}{% endblock %}
+
+{% block auth_content %}
+<div class="auth-container">
+    <div class="auth-bg-circle"></div>
+    <div class="auth-bg-circle"></div>
+    <div class="auth-bg-circle"></div>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">Medi<span>Track</span></div>
+            </div>
+            <h1 class="auth-title">Welcome Back!</h1>
+            <p class="auth-subtitle">Sign in to manage your medicine reminders</p>
+        </div>
+
+        {% if demo_mode %}
+        <div class="demo-banner">
+            <i data-lucide="flask-conical" style="width:16px;height:16px;flex-shrink:0;"></i>
+            <span>Demo Mode Active — Create any account to try the app</span>
+        </div>
+        {% endif %}
+
+        <form id="login-form" class="auth-form" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="login-email">Email Address</label>
+                <div class="input-icon-wrapper">
+                    <span class="input-icon"><i data-lucide="mail"></i></span>
+                    <input type="email" id="login-email" class="form-input"
+                           placeholder="you@example.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="login-password">Password</label>
+                <div class="input-icon-wrapper">
+                    <span class="input-icon"><i data-lucide="lock"></i></span>
+                    <input type="password" id="login-password" class="form-input"
+                           placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="password-toggle" data-target="login-password">
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-options">
+                <label class="remember-me">
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="/forgot-password" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                <i data-lucide="log-in" style="width:18px;height:18px;"></i> Sign In
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="/signup">Create Account</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+            <button class="theme-toggle" style="margin: 0 auto;">
+                <i data-lucide="moon" style="width:16px;height:16px;"></i>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/auth.js"></script>
+{% endblock %}

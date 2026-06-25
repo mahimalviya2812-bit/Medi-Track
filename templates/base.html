@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d9488">
+    <meta name="description" content="MediTrack - Smart Medicine Reminder & Adherence Tracking App. Never miss a dose again.">
+    <meta name="keywords" content="medicine, reminder, health, tracker, adherence, pills">
+    <meta name="author" content="MediTrack">
+
+    <title>{% block title %}{{ app_name }}{% endblock %} - Medicine Reminder</title>
+
+    <!-- Favicon (pill shape SVG) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%2210%22 width=%2224%22 height=%2212%22 rx=%226%22 fill=%22%230d9488%22/%3E%3Cline x1=%2216%22 y1=%2210%22 x2=%2216%22 y2=%2222%22 stroke=%22white%22 stroke-width=%221.5%22 opacity=%220.4%22/%3E%3C/svg%3E">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body data-user-name="{{ user_name }}" data-user-id="{{ user_id }}">
+
+    {% if is_authenticated %}
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="MediTrack.closeSidebar()"></div>
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"></div>
+            <div class="logo-text">Medi<span>Track</span></div>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Menu</div>
+            <a href="/dashboard" class="nav-link" id="nav-dashboard">
+                <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard
+            </a>
+            <a href="/medicines" class="nav-link" id="nav-medicines">
+                <span class="nav-icon"><i data-lucide="pill"></i></span> Medicines
+            </a>
+            <a href="/history" class="nav-link" id="nav-history">
+                <span class="nav-icon"><i data-lucide="clipboard-list"></i></span> History
+            </a>
+            <a href="/adherence" class="nav-link" id="nav-adherence">
+                <span class="nav-icon"><i data-lucide="bar-chart-3"></i></span> Adherence
+            </a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">More</div>
+            <a href="/extras" class="nav-link" id="nav-extras">
+                <span class="nav-icon"><i data-lucide="sparkles"></i></span> Extras
+            </a>
+            <a href="/profile" class="nav-link" id="nav-profile">
+                <span class="nav-icon"><i data-lucide="user"></i></span> Profile
+            </a>
+        </div>
+        <div class="nav-section" style="margin-top: 8px;">
+            <button class="theme-toggle" id="sidebar-theme-toggle" style="width: 100%; border-radius: var(--radius-md); gap: 8px; justify-content: center;">
+                <i data-lucide="moon" style="width:16px;height:16px;"></i> Toggle Theme
+            </button>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar">{{ user_name[:1] | upper if user_name else '?' }}</div>
+                <div class="user-info">
+                    <div class="user-name">{{ user_name or 'User' }}</div>
+                    <div class="user-email">{{ user_email }}</div>
+                </div>
+            </div>
+            <a href="/logout" class="nav-link" style="color: var(--danger); margin-top: 8px;">
+                <span class="nav-icon"><i data-lucide="log-out"></i></span> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="mobile-header mobile-only">
+            <button class="menu-toggle" onclick="MediTrack.toggleSidebar()" aria-label="Toggle menu">
+                <i data-lucide="menu" style="width:20px;height:20px;"></i>
+            </button>
+            <div class="sidebar-logo" style="margin-bottom: 0;">
+                <div class="logo-icon" style="width: 32px; height: 32px;"></div>
+                <div class="logo-text" style="font-size: 1.1rem;">Medi<span>Track</span></div>
+            </div>
+            <button class="theme-toggle" id="mobile-theme-toggle">
+                <i data-lucide="moon" style="width:16px;height:16px;"></i>
+            </button>
+        </div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- BOTTOM NAV (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="/dashboard" class="bottom-nav-item" id="bnav-dashboard">
+            <span class="nav-icon"><i data-lucide="home"></i></span> Home
+        </a>
+        <a href="/medicines" class="bottom-nav-item" id="bnav-medicines">
+            <span class="nav-icon"><i data-lucide="pill"></i></span> Meds
+        </a>
+        <a href="/medicines/add" class="bottom-nav-item" id="bnav-add" style="position: relative;">
+            <span class="nav-icon" style="background: var(--gradient-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -12px;">
+                <i data-lucide="plus" style="width:20px;height:20px;"></i>
+            </span> Add
+        </a>
+        <a href="/history" class="bottom-nav-item" id="bnav-history">
+            <span class="nav-icon"><i data-lucide="clipboard-list"></i></span> History
+        </a>
+        <a href="/extras" class="bottom-nav-item" id="bnav-extras">
+            <span class="nav-icon"><i data-lucide="sparkles"></i></span> More
+        </a>
+    </nav>
+    <a href="/medicines/add" class="fab desktop-only" title="Add Medicine">
+        <i data-lucide="plus" style="width:22px;height:22px;"></i>
+    </a>
+    {% endif %}
+
+    {% if not is_authenticated %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+
+    <!-- GLOBAL COMPONENTS -->
+    <div id="toast-container" class="toast-container"></div>
+    <div id="reminder-modal-overlay" class="modal-overlay"></div>
+    <div id="contact-modal-overlay" class="modal-overlay"></div>
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/app.js"></script>
+    {% if is_authenticated %}
+    <script src="/static/js/reminders.js"></script>
+    {% endif %}
+    {% block extra_js %}{% endblock %}
+
+    <!-- Initialize Lucide icons after all content loaded -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

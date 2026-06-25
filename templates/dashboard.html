@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div id="dashboard-page">
+
+    <!-- Greeting -->
+    <div id="greeting-section" class="greeting-section">
+        <h1 class="greeting-text">
+            <span class="greeting-emoji">👋</span>
+            Loading...
+        </h1>
+        <!-- streak badge inserted by JS if applicable -->
+        <div id="streak-container" style="margin-top: 8px;"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row stagger-children">
+        <div class="stat-card" id="stat-total-medicines">
+            <div class="card-icon teal"><i data-lucide="pill"></i></div>
+            <div class="stat-info">
+                <div class="stat-value">-</div>
+                <div class="stat-label">Total Medicines</div>
+            </div>
+        </div>
+
+        <div class="stat-card" id="stat-taken-today">
+            <div class="card-icon green"><i data-lucide="check-circle-2"></i></div>
+            <div class="stat-info">
+                <div class="stat-value">-</div>
+                <div class="stat-label">Taken Today</div>
+            </div>
+        </div>
+
+        <div class="stat-card" id="stat-pending">
+            <div class="card-icon orange"><i data-lucide="clock"></i></div>
+            <div class="stat-info">
+                <div class="stat-value">-</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Schedule -->
+    <div class="dashboard-grid">
+        <div class="card today-medicines" style="grid-column: 1 / -1;">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i data-lucide="calendar-check" style="width:20px;height:20px;color:var(--primary);"></i>
+                    Today's Schedule
+                </h2>
+                <a href="/medicines/add" class="btn btn-primary btn-sm">
+                    <i data-lucide="plus" style="width:14px;height:14px;"></i> Add
+                </a>
+            </div>
+            <div id="today-medicines-list" class="medicine-timeline">
+                <div style="text-align: center; padding: 32px;">
+                    <div class="spinner" style="margin: 0 auto;"></div>
+                    <p class="text-muted mt-md">Loading schedule...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drug Interaction Alerts -->
+    <div id="interaction-alerts" style="margin-bottom: var(--space-lg);"></div>
+
+    <!-- Secondary Grid -->
+    <div class="dashboard-grid" style="margin-top: var(--space-lg);">
+        <!-- Adherence Ring -->
+        <div class="card adherence-card">
+            <div class="card-header" style="width: 100%;">
+                <h2 class="card-title">
+                    <i data-lucide="bar-chart-3" style="width:20px;height:20px;color:var(--secondary);"></i>
+                    Weekly Adherence
+                </h2>
+                <a href="/adherence" class="btn btn-ghost btn-sm">View All</a>
+            </div>
+            <div id="adherence-ring" style="text-align: center; padding: 16px 0;">
+                <div class="spinner" style="margin: 0 auto;"></div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i data-lucide="zap" style="width:20px;height:20px;color:var(--accent);"></i>
+                    Quick Actions
+                </h2>
+            </div>
+            <div class="quick-actions">
+                <a href="/medicines/add" class="quick-action-btn">
+                    <span class="action-icon"><i data-lucide="pill"></i></span>
+                    <span class="action-text">Add Medicine</span>
+                </a>
+                <a href="/history" class="quick-action-btn">
+                    <span class="action-icon"><i data-lucide="clipboard-list"></i></span>
+                    <span class="action-text">View History</span>
+                </a>
+                <a href="/extras" class="quick-action-btn">
+                    <span class="action-icon"><i data-lucide="droplets"></i></span>
+                    <span class="action-text">Water Tracker</span>
+                </a>
+                <a href="/adherence" class="quick-action-btn">
+                    <span class="action-icon"><i data-lucide="trending-up"></i></span>
+                    <span class="action-text">Reports</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Health Tip -->
+        <div id="health-tip">
+            <div class="health-tip-card">
+                <div class="tip-label">
+                    <i data-lucide="lightbulb" style="width:14px;height:14px;"></i>
+                    Daily Health Tip
+                </div>
+                <div class="tip-text">Loading your daily tip...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Insights -->
+    <div style="margin-top: var(--space-lg);">
+        <h3 style="font-size: 1.1rem; margin-bottom: var(--space-md); display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="brain" style="width:20px;height:20px;color:var(--secondary);"></i>
+            Smart Insights
+        </h3>
+        <div id="smart-insights">
+            <div class="skeleton skeleton-card" style="margin-bottom: 8px;"></div>
+            <div class="skeleton skeleton-card" style="height:60px;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

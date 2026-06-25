@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My Medicines - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div id="medicines-page">
+    <div class="page-header">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+                <h1 class="page-title">
+                    <i data-lucide="pill" style="width:24px;height:24px;color:var(--primary);"></i>
+                    My Medicines
+                </h1>
+                <p class="page-subtitle">Manage your medicine schedule</p>
+            </div>
+            <a href="/medicines/add" class="btn btn-primary">
+                <i data-lucide="plus" style="width:16px;height:16px;"></i> Add Medicine
+            </a>
+        </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="card" style="margin-bottom: var(--space-lg); padding: var(--space-md);">
+        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center;">
+            <div class="input-icon-wrapper" style="flex: 1; min-width: 200px;">
+                <span class="input-icon"><i data-lucide="search"></i></span>
+                <input type="text" id="medicine-search" class="form-input" placeholder="Search medicines...">
+            </div>
+            <div style="display: flex; gap: var(--space-sm);">
+                <button class="pill active" data-filter="all">All</button>
+                <button class="pill" data-filter="tablet">Tablet</button>
+                <button class="pill" data-filter="capsule">Capsule</button>
+                <button class="pill" data-filter="syrup">Syrup</button>
+                <button class="pill" data-filter="injection">Injection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drug Interaction Alert Banner -->
+    <div id="medicine-interactions"></div>
+
+    <!-- Medicines List -->
+    <div id="medicines-list">
+        <div style="text-align: center; padding: 48px;">
+            <div class="spinner" style="margin: 0 auto;"></div>
+            <p class="text-muted mt-md">Loading your medicines...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/medicines.js"></script>
+{% endblock %}

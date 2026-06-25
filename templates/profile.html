@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Profile - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div id="profile-page">
+    <div class="page-header">
+        <h1 class="page-title">👤 My Profile</h1>
+        <p class="page-subtitle">Manage your account settings</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg);">
+        <!-- Profile Info Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Personal Information</h3>
+            </div>
+
+            <div style="text-align: center; margin-bottom: var(--space-lg);">
+                <div class="user-avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto;">
+                    {{ user_name[:1] | upper if user_name else '?' }}
+                </div>
+                <p id="profile-email-display" class="text-muted mt-sm">{{ user_email }}</p>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-group">
+                    <label class="form-label" for="profile-name-input">Full Name</label>
+                    <input type="text" id="profile-name-input" class="form-input"
+                           value="{{ user_name }}" placeholder="Your name" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    💾 Save Changes
+                </button>
+            </form>
+        </div>
+
+        <!-- Emergency Contacts Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🆘 Emergency Contacts</h3>
+            </div>
+            <div id="emergency-contacts">
+                <div style="text-align: center; padding: 16px;">
+                    <div class="spinner spinner-sm" style="margin: 0 auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Settings Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">⚙️ Settings</h3>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Dark Mode</div>
+                    <div class="text-muted" style="font-size: 0.8rem;">Switch appearance theme</div>
+                </div>
+                <button class="theme-toggle">🌙</button>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Notifications</div>
+                    <div class="text-muted" style="font-size: 0.8rem;">Browser reminder alerts</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="MediTrackReminders.requestPermission().then(p => MediTrack.showToast('Notifications', 'Permission: ' + p, 'info'))">
+                    Enable
+                </button>
+            </div>
+
+            <div style="padding: 12px 0;">
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">App Version</div>
+                    <div class="text-muted" style="font-size: 0.8rem;">MediTrack v{{ app_version }}</div>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <a href="/logout" class="btn btn-danger btn-block mt-lg">
+                🚪 Sign Out
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/extras.js"></script>
+{% endblock %}

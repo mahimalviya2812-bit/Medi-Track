@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack — Project Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #0d9488;
+            --primary-light: #ccfbf1;
+            --primary-dark: #0f766e;
+            --secondary: #8b5cf6;
+            --secondary-light: #ede9fe;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --success: #10b981;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --bg: #ffffff;
+            --bg-soft: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.75;
+            font-size: 11pt;
+        }
+
+        .page {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm 18mm;
+        }
+
+        @media print {
+            body { background: white; font-size: 10pt; }
+            .page { padding: 10mm 15mm; max-width: none; }
+            .page-break { page-break-before: always; }
+            .no-break { page-break-inside: avoid; }
+            @page { margin: 12mm 10mm; size: A4; }
+        }
+
+        /* Cover */
+        .cover {
+            text-align: center;
+            padding: 50px 20px 40px;
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: 40px;
+        }
+        .cover-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+        .cover h1 {
+            font-size: 34pt;
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .cover .subtitle {
+            font-size: 13pt;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .cover-meta {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            font-size: 10pt;
+            color: var(--text-secondary);
+        }
+        .cover-meta strong { color: var(--text); }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 13px;
+            border-radius: 18px;
+            font-size: 8.5pt;
+            font-weight: 600;
+        }
+        .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+        .badge-purple { background: var(--secondary-light); color: #6d28d9; }
+        .badge-amber { background: var(--accent-light); color: #b45309; }
+        .badge-green { background: #dcfce7; color: #166534; }
+
+        /* Headings */
+        h2 {
+            font-size: 17pt;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 38px 0 14px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        h3 {
+            font-size: 12.5pt;
+            font-weight: 700;
+            color: var(--text);
+            margin: 22px 0 10px;
+        }
+        h4 {
+            font-size: 11pt;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 14px 0 6px;
+        }
+
+        p { margin-bottom: 10px; }
+
+        blockquote {
+            background: var(--bg-soft);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 18px;
+            font-size: 9.5pt;
+        }
+        thead th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 9px 12px;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        thead th:first-child { border-radius: 6px 0 0 0; }
+        thead th:last-child { border-radius: 0 6px 0 0; }
+        tbody td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tbody tr:nth-child(even) { background: var(--bg-soft); }
+        tbody td strong { color: var(--primary-dark); }
+        tbody td code {
+            background: var(--bg-muted);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8.5pt;
+            color: var(--secondary);
+        }
+
+        /* Code */
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8.5pt;
+            line-height: 1.6;
+            margin: 10px 0 18px;
+        }
+
+        ul, ol { margin: 6px 0 14px 22px; }
+        li { margin-bottom: 4px; }
+        li strong { color: var(--primary-dark); }
+
+        .callout {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+        .callout-info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+        .callout-success { background: #f0fdf4; border-left: 4px solid var(--success); }
+
+        /* Architecture */
+        .arch-layer {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: -1px;
+        }
+        .arch-layer:first-child { border-radius: 8px 8px 0 0; }
+        .arch-layer:last-child { border-radius: 0 0 8px 8px; }
+        .arch-layer .layer-title { font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.4px; }
+        .arch-layer .layer-desc { font-size: 9pt; color: var(--text-secondary); margin-top: 2px; }
+        .layer-1 { background: #eff6ff; border-color: #93c5fd; }
+        .layer-1 .layer-title { color: #1d4ed8; }
+        .layer-2 { background: #f0fdf4; border-color: #86efac; }
+        .layer-2 .layer-title { color: #166534; }
+        .layer-3 { background: #faf5ff; border-color: #c4b5fd; }
+        .layer-3 .layer-title { color: #6d28d9; }
+        .layer-4 { background: #fffbeb; border-color: #fcd34d; }
+        .layer-4 .layer-title { color: #b45309; }
+
+        /* Feature cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0 20px;
+        }
+        .feature-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            background: var(--bg-soft);
+        }
+        .feature-card h4 { margin: 0 0 6px; font-size: 10pt; color: var(--text); }
+        .feature-card ul { margin: 0 0 0 14px; font-size: 9pt; }
+        .feature-card li { margin-bottom: 2px; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .stat-box {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+        .stat-box .stat-value { font-size: 20pt; font-weight: 800; color: var(--primary); line-height: 1; }
+        .stat-box .stat-label { font-size: 7.5pt; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
+
+        /* Flow */
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin: 16px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flow-step {
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 8px 14px;
+            text-align: center;
+            font-size: 8.5pt;
+            font-weight: 600;
+            color: var(--primary-dark);
+            min-width: 90px;
+        }
+        .flow-arrow { font-size: 16pt; color: var(--primary); margin: 0 3px; }
+        .flow-step.hl { background: var(--primary); color: white; }
+
+        /* Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 14px 0 20px;
+        }
+        .cmp-col { padding: 16px; font-size: 9.5pt; }
+        .cmp-col.old { background: #fef2f2; }
+        .cmp-col.new { background: #f0fdf4; }
+        .cmp-col h4 { margin-top: 0; }
+        .cmp-col.old h4 { color: var(--danger); }
+        .cmp-col.new h4 { color: var(--success); }
+
+        /* Conclusion */
+        .conclusion {
+            background: linear-gradient(135deg, var(--primary-light), #ede9fe);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            margin: 28px 0;
+        }
+        .conclusion h3 { color: var(--primary-dark); font-size: 15pt; margin-bottom: 10px; }
+        .conclusion p { font-size: 10.5pt; color: var(--text-secondary); max-width: 580px; margin: 0 auto 16px; }
+
+        hr { border: none; height: 1px; background: var(--border); margin: 28px 0; }
+
+        .footer {
+            text-align: center;
+            padding: 28px 0 10px;
+            border-top: 2px solid var(--primary);
+            margin-top: 36px;
+            color: var(--text-secondary);
+            font-size: 10pt;
+        }
+        .footer strong { color: var(--primary-dark); }
+
+        /* TOC */
+        .toc {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 26px;
+            margin: 22px 0 36px;
+        }
+        .toc h3 { font-size: 11pt; margin: 0 0 10px; color: var(--primary-dark); }
+        .toc ol { columns: 2; column-gap: 28px; margin: 0; padding-left: 18px; }
+        .toc li { font-size: 9pt; margin-bottom: 3px; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- COVER -->
+    <div class="cover">
+        <div class="cover-pill">💊</div>
+        <h1>MediTrack</h1>
+        <div class="subtitle">Medicine Reminder & Adherence Tracking App</div>
+        <div class="badge-row">
+            <span class="badge badge-teal">Python 3.8+</span>
+            <span class="badge badge-purple">Flask 3.1</span>
+            <span class="badge badge-amber">Firebase</span>
+            <span class="badge badge-green">PWA + Chart.js</span>
+        </div>
+        <div class="cover-meta">
+            <div><strong>Team:</strong> MediTrack Team</div>
+            <div><strong>Track:</strong> Healthcare</div>
+            <div><strong>Date:</strong> June 2026</div>
+        </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc no-break">
+        <h3>Contents</h3>
+        <ol>
+            <li>Problem Statement</li>
+            <li>What We Built</li>
+            <li>Features</li>
+            <li>How It Works (Architecture)</li>
+            <li>Tech Stack</li>
+            <li>Database Schema</li>
+            <li>API Reference</li>
+            <li>User Flow</li>
+            <li>Design & UI Choices</li>
+            <li>PWA Support</li>
+            <li>Security</li>
+            <li>How to Run</li>
+            <li>Project Stats</li>
+            <li>What's Next</li>
+            <li>Challenges We Faced</li>
+            <li>Final Thoughts</li>
+        </ol>
+    </div>
+
+    <!-- 1. PROBLEM -->
+    <h2>1. Problem Statement</h2>
+    <p>This project started with a simple observation — a lot of people around us, especially older family members, struggle to keep up with their medicines. They forget doses, mix up timings, or just stop taking them when they feel better.</p>
+    <p>Turns out, this isn't just a "our family" thing. According to the WHO, about <strong>50% of patients</strong> with chronic diseases don't take their medicines properly.</p>
+
+    <table>
+        <thead><tr><th>Statistic</th><th>Impact</th></tr></thead>
+        <tbody>
+            <tr><td><strong>50%</strong> of patients</td><td>Don't take medicines as prescribed</td></tr>
+            <tr><td><strong>125,000</strong> deaths/year</td><td>In the US alone, due to non-adherence</td></tr>
+            <tr><td><strong>$300 Billion</strong></td><td>Annual cost of medication non-adherence worldwide</td></tr>
+            <tr><td><strong>33–69%</strong></td><td>Hospital admissions tied to poor adherence</td></tr>
+        </tbody>
+    </table>
+
+    <p>We dug into <em>why</em> people skip their meds and found a few recurring themes:</p>
+    <ul>
+        <li><strong>They simply forget.</strong> Life gets busy, and pills aren't top of mind.</li>
+        <li><strong>The schedule is confusing.</strong> 3-4 medicines at different times = easy to lose track.</li>
+        <li><strong>No way to see progress.</strong> Unlike fitness apps, nothing tells you "hey, you've been consistent."</li>
+        <li><strong>Regular alarms don't cut it.</strong> You hit dismiss and that's it. No follow-up.</li>
+        <li><strong>No motivation.</strong> Without feedback, sticking to a schedule feels pointless.</li>
+    </ul>
+    <p>We wanted to fix all of this in one place.</p>
+
+    <div class="page-break"></div>
+
+    <!-- 2. SOLUTION -->
+    <h2>2. What We Built</h2>
+    <p>MediTrack is a web app (works on phones too — it's a PWA) that helps people manage their medicines properly. You add your medicines, set reminder times, and the app handles the rest — notifications, tracking, reports, everything.</p>
+
+    <div class="comparison no-break">
+        <div class="cmp-col old">
+            <h4>Regular Reminder Apps</h4>
+            <p>• Just rings an alarm<br>
+            • No history or tracking<br>
+            • Works only on desktop<br>
+            • That's about it<br>
+            • Needs internet always</p>
+        </div>
+        <div class="cmp-col new">
+            <h4>MediTrack</h4>
+            <p>• Notification with Take / Snooze / Skip<br>
+            • Tracks every dose with timestamps<br>
+            • Mobile-first, installable PWA<br>
+            • Water tracker, contacts, tips, dark mode<br>
+            • Offline support via Service Worker</p>
+        </div>
+    </div>
+
+    <p>The big idea: don't just remind — help people build a habit and <em>see</em> their progress.</p>
+
+    <!-- 3. FEATURES -->
+    <h2>3. Features</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card no-break">
+            <h4>Authentication</h4>
+            <ul>
+                <li>Signup, login, password reset</li>
+                <li>Firebase Auth in production</li>
+                <li>In-memory demo mode for quick testing</li>
+                <li>Session-based with Flask</li>
+            </ul>
+        </div>
+        <div class="feature-card no-break">
+            <h4>Smart Dashboard</h4>
+            <ul>
+                <li>Time-based greeting</li>
+                <li>Today's schedule with live status</li>
+                <li>Stats: total, taken today, pending</li>
+                <li>Weekly adherence ring + streak counter</li>
+            </ul>
+        </div>
+        <div class="feature-card no-break">
+            <h4>Medicine Management</h4>
+            <ul>
+                <li>Full CRUD with validation</li>
+                <li>Autocomplete (40+ common medicines)</li>
+                <li>Multiple reminder times per medicine</li>
+                <li>Start/end dates, status, notes</li>
+            </ul>
+        </div>
+        <div class="feature-card no-break">
+            <h4>Reminder System</h4>
+            <ul>
+                <li>Browser push notifications (Service Worker)</li>
+                <li>Take / Snooze / Skip buttons</li>
+                <li>10-min snooze with re-notification</li>
+                <li>Everything gets logged with timestamps</li>
+            </ul>
+        </div>
+        <div class="feature-card no-break">
+            <h4>Adherence Reports</h4>
+            <ul>
+                <li>Weekly & monthly charts (Chart.js)</li>
+                <li>Most-missed medicines breakdown</li>
+                <li>Day-of-week analysis</li>
+                <li>Overall adherence percentage</li>
+            </ul>
+        </div>
+        <div class="feature-card no-break">
+            <h4>History & Extras</h4>
+            <ul>
+                <li>Full action log with date/type filters</li>
+                <li>Water intake tracker (8 glass goal)</li>
+                <li>Emergency contacts with one-tap call</li>
+                <li>30 rotating health tips + dark mode</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 4. ARCHITECTURE -->
+    <h2>4. How It Works (Architecture)</h2>
+    <p>We kept things standard — nothing fancy, just clean separation so the code doesn't become a mess.</p>
+
+    <div style="margin: 14px 0 20px;" class="no-break">
+        <div class="arch-layer layer-1">
+            <div class="layer-title">Frontend (Browser / PWA)</div>
+            <div class="layer-desc">11 HTML templates + 5 CSS files + 9 JS modules — rendered with Jinja2</div>
+        </div>
+        <div class="arch-layer layer-2">
+            <div class="layer-title">Routes (Flask Blueprints)</div>
+            <div class="layer-desc">5 blueprints: auth, medicine, reminder, history, extras — RESTful API endpoints</div>
+        </div>
+        <div class="arch-layer layer-3">
+            <div class="layer-title">Services (Business Logic)</div>
+            <div class="layer-desc">4 services: auth, medicine, reminder, adherence — validation, calculations</div>
+        </div>
+        <div class="arch-layer layer-4">
+            <div class="layer-title">Database</div>
+            <div class="layer-desc">Firebase Firestore (production) or Python dictionaries (demo) — switched via one config flag</div>
+        </div>
+    </div>
+
+    <p>The important decision was the <strong>dual-mode data layer</strong>. Every service function checks a <code>DEMO_MODE</code> flag. If True, data goes into memory. If False, it talks to Firestore. This means you can demo the entire app without configuring anything.</p>
+
+    <p>The frontend is plain HTML/CSS/JS — no React, no Vue. We didn't need a frontend framework for this. The JS is split into modules so each page loads only what it needs.</p>
+
+    <!-- 5. TECH STACK -->
+    <h2>5. Tech Stack</h2>
+
+    <h3>Backend</h3>
+    <table>
+        <thead><tr><th>What</th><th>Version</th><th>Why we used it</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Python</strong></td><td>3.8+</td><td>Everyone on the team knows it well</td></tr>
+            <tr><td><strong>Flask</strong></td><td>3.1.1</td><td>Simple, gets out of your way</td></tr>
+            <tr><td><strong>Firebase Admin</strong></td><td>6.6.0</td><td>Firestore + Auth on the server side</td></tr>
+            <tr><td><strong>python-dotenv</strong></td><td>1.1.0</td><td>Keeps API keys out of the code</td></tr>
+            <tr><td><strong>Requests</strong></td><td>2.32.3</td><td>For Firebase Auth REST API calls</td></tr>
+            <tr><td><strong>Gunicorn</strong></td><td>23.0.0</td><td>Production server for deployment</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Frontend</h3>
+    <table>
+        <thead><tr><th>What</th><th>Why</th></tr></thead>
+        <tbody>
+            <tr><td><strong>HTML5 + Jinja2</strong></td><td>Server-rendered templates, fast initial load</td></tr>
+            <tr><td><strong>CSS3 (vanilla)</strong></td><td>Custom design system with CSS variables for theming</td></tr>
+            <tr><td><strong>Vanilla JS</strong></td><td>No build step, keeps things simple</td></tr>
+            <tr><td><strong>Chart.js 4</strong></td><td>Great charts without much code</td></tr>
+            <tr><td><strong>Lucide Icons</strong></td><td>Clean, consistent icons</td></tr>
+            <tr><td><strong>Service Worker</strong></td><td>Offline support + push notifications</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-info no-break">
+        <strong>Why not React?</strong> For a hackathon, we didn't want to fight with build tools and webpack configs. Vanilla JS with modular files was fast to develop and we got 9 modules working smoothly without any framework overhead.
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 6. DATABASE -->
+    <h2>6. Database Schema</h2>
+    <p>We're using Firestore (NoSQL), so data is stored in collections:</p>
+
+    <h4>users/{uid}</h4>
+    <table>
+        <thead><tr><th>Field</th><th>Type</th><th>What it stores</th></tr></thead>
+        <tbody>
+            <tr><td><code>uid</code></td><td>string</td><td>Unique user ID</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>Display name</td></tr>
+            <tr><td><code>email</code></td><td>string</td><td>Email address</td></tr>
+            <tr><td><code>emergencyContacts</code></td><td>array</td><td>List of contact objects</td></tr>
+            <tr><td><code>preferences</code></td><td>object</td><td>Settings like {theme: 'light'}</td></tr>
+        </tbody>
+    </table>
+
+    <h4>medicines/{medicineId}</h4>
+    <table>
+        <thead><tr><th>Field</th><th>Type</th><th>What it stores</th></tr></thead>
+        <tbody>
+            <tr><td><code>medicineId</code></td><td>string</td><td>Auto-generated unique ID</td></tr>
+            <tr><td><code>userId</code></td><td>string</td><td>Owner reference</td></tr>
+            <tr><td><code>medicineName</code></td><td>string</td><td>Name of the medicine</td></tr>
+            <tr><td><code>dosage</code></td><td>string</td><td>Like "500mg"</td></tr>
+            <tr><td><code>type</code></td><td>string</td><td>tablet / capsule / syrup / injection</td></tr>
+            <tr><td><code>frequency</code></td><td>string</td><td>once / twice / thrice / custom</td></tr>
+            <tr><td><code>reminderTimes</code></td><td>array</td><td>e.g. ["08:00", "14:00"]</td></tr>
+            <tr><td><code>status</code></td><td>string</td><td>active / paused / completed</td></tr>
+        </tbody>
+    </table>
+
+    <h4>history/{historyId}</h4>
+    <table>
+        <thead><tr><th>Field</th><th>Type</th><th>What it stores</th></tr></thead>
+        <tbody>
+            <tr><td><code>userId</code></td><td>string</td><td>User reference</td></tr>
+            <tr><td><code>medicineId</code></td><td>string</td><td>Medicine reference</td></tr>
+            <tr><td><code>action</code></td><td>string</td><td>"taken" or "skipped"</td></tr>
+            <tr><td><code>scheduledTime</code></td><td>string</td><td>When it was supposed to be taken</td></tr>
+            <tr><td><code>actionTime</code></td><td>string</td><td>When the user actually responded</td></tr>
+            <tr><td><code>date</code></td><td>string</td><td>YYYY-MM-DD</td></tr>
+            <tr><td><code>timestamp</code></td><td>float</td><td>Unix timestamp for sorting</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 7. APIs -->
+    <h2>7. API Reference</h2>
+    <p>We've got about 20+ endpoints. Here are the main ones:</p>
+
+    <h3>Auth & User</h3>
+    <table>
+        <thead><tr><th>Method</th><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+            <tr><td><code>POST</code></td><td><code>/api/auth/signup</code></td><td>Creates a new account</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Logs in, starts a session</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/auth/forgot-password</code></td><td>Sends reset email</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/auth/profile</code></td><td>Returns user data</td></tr>
+            <tr><td><code>PUT</code></td><td><code>/api/auth/profile</code></td><td>Updates name, contacts, etc.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Medicines</h3>
+    <table>
+        <thead><tr><th>Method</th><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+            <tr><td><code>GET</code></td><td><code>/api/medicines</code></td><td>All medicines for the user</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/medicines</code></td><td>Adds a new medicine</td></tr>
+            <tr><td><code>PUT</code></td><td><code>/api/medicines/&lt;id&gt;</code></td><td>Edit a medicine</td></tr>
+            <tr><td><code>DELETE</code></td><td><code>/api/medicines/&lt;id&gt;</code></td><td>Remove a medicine</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/medicines/today</code></td><td>Only today's active ones</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/medicines/search?q=</code></td><td>Autocomplete suggestions</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Reminders & Reports</h3>
+    <table>
+        <thead><tr><th>Method</th><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+            <tr><td><code>POST</code></td><td><code>/api/reminders/take</code></td><td>Marks a dose as taken</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/reminders/skip</code></td><td>Marks a dose as skipped</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/reminders/snooze</code></td><td>Delays reminder by 10 min</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/adherence/weekly</code></td><td>Last 7 days, chart-ready</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/adherence/monthly</code></td><td>Last 30 days with breakdown</td></tr>
+            <tr><td><code>GET/POST</code></td><td><code>/api/water</code></td><td>Water intake for today</td></tr>
+        </tbody>
+    </table>
+
+    <p>All protected endpoints check for an active session. No session = 401 error.</p>
+
+    <div class="page-break"></div>
+
+    <!-- 8. FLOW -->
+    <h2>8. User Flow</h2>
+    <div class="flow-steps no-break">
+        <div class="flow-step">Sign Up /<br/>Log In</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Dashboard</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Add<br/>Medicines</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Set<br/>Reminders</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step hl">Notification<br/>Take / Snooze / Skip</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Adherence<br/>Updated</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">View<br/>Reports</div>
+    </div>
+    <p>If a user snoozes, the app waits 10 minutes and notifies again. Everything — every take, every skip — gets recorded with a timestamp.</p>
+
+    <!-- 9. DESIGN -->
+    <h2>9. Design & UI Choices</h2>
+    <p>We went with a healthcare-friendly color palette — teals and greens mostly, because they feel calming without being boring. Amber for things that need attention.</p>
+    <ul>
+        <li><strong>Mobile-first:</strong> Designed for phones first, then scaled up. Bottom nav on mobile, sidebar on desktop.</li>
+        <li><strong>Glassmorphism cards:</strong> Frosted-glass effect on cards. Looks modern and layered.</li>
+        <li><strong>Dark mode:</strong> Built with CSS variables — no hardcoded colors anywhere. Preference saves to localStorage.</li>
+        <li><strong>Skeleton loaders:</strong> Animated placeholders while data loads. Makes the app feel faster.</li>
+        <li><strong>FAB button:</strong> Floating "+" button on desktop for quick medicine adding.</li>
+    </ul>
+
+    <table>
+        <thead><tr><th>Screen Size</th><th>Layout</th></tr></thead>
+        <tbody>
+            <tr><td>Under 640px (phones)</td><td>Bottom nav, single column, stacked cards</td></tr>
+            <tr><td>640px – 1024px (tablets)</td><td>2-column grid, collapsible sidebar</td></tr>
+            <tr><td>Over 1024px (desktop)</td><td>Fixed sidebar, 3-column grid, FAB</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 10. PWA -->
+    <h2>10. PWA Support</h2>
+    <p>MediTrack works as a Progressive Web App — you can install it on your home screen, it works offline (for cached pages), and push notifications work even when the tab isn't active.</p>
+    <table>
+        <thead><tr><th>Feature</th><th>How</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Installable</strong></td><td>Web App Manifest with metadata</td></tr>
+            <tr><td><strong>Offline support</strong></td><td>Service Worker caches static files</td></tr>
+            <tr><td><strong>Push notifications</strong></td><td>Web Push API via Service Worker</td></tr>
+            <tr><td><strong>Standalone mode</strong></td><td>Opens without browser chrome</td></tr>
+        </tbody>
+    </table>
+    <p>Caching: pages try network first (cache fallback), static files are cached, API calls always hit the network.</p>
+
+    <!-- 11. SECURITY -->
+    <h2>11. Security</h2>
+    <table>
+        <thead><tr><th>What</th><th>How we handled it</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Passwords</strong></td><td>SHA-256 in demo, Firebase Auth in production</td></tr>
+            <tr><td><strong>Sessions</strong></td><td>Flask server-side sessions with secret key</td></tr>
+            <tr><td><strong>Data access</strong></td><td>Every query filters by userId — can't see others' data</td></tr>
+            <tr><td><strong>Input validation</strong></td><td>Server-side checks on all API inputs</td></tr>
+            <tr><td><strong>Secrets</strong></td><td>API keys in .env, never committed to git</td></tr>
+            <tr><td><strong>Ownership</strong></td><td>Edit/delete checks that you own the medicine</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 12. SETUP -->
+    <h2>12. How to Run</h2>
+    <h3>Quick way (no Firebase needed)</h3>
+    <pre>
+cd hackthon
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python app.py
+# Open http://localhost:5000</pre>
+    <p>Create any account — it's demo mode, data lives in memory. Play around, add medicines, check the dashboard.</p>
+
+    <h3>With Firebase (production)</h3>
+    <pre>
+cp .env.example .env         # fill in Firebase config
+# Add serviceAccountKey.json from Firebase Console
+# Set DEMO_MODE=False in .env
+gunicorn app:app --bind 0.0.0.0:5000</pre>
+
+    <div class="page-break"></div>
+
+    <!-- 13. STATS -->
+    <h2>13. Project Stats</h2>
+    <div class="stats-grid no-break">
+        <div class="stat-box"><div class="stat-value">~8,300</div><div class="stat-label">Lines of Code</div></div>
+        <div class="stat-box"><div class="stat-value">42</div><div class="stat-label">Total Files</div></div>
+        <div class="stat-box"><div class="stat-value">20+</div><div class="stat-label">API Endpoints</div></div>
+        <div class="stat-box"><div class="stat-value">11</div><div class="stat-label">Pages</div></div>
+    </div>
+    <table>
+        <thead><tr><th>Category</th><th>Lines</th><th>Details</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Python</strong></td><td>~2,450</td><td>app.py, config, firebase, routes, services</td></tr>
+            <tr><td><strong>JavaScript</strong></td><td>~2,250</td><td>9 modules: app, auth, dashboard, charts, etc.</td></tr>
+            <tr><td><strong>CSS</strong></td><td>~2,125</td><td>5 files: design system, components, responsive</td></tr>
+            <tr><td><strong>HTML</strong></td><td>~970</td><td>11 Jinja2 templates with inheritance</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 14. FUTURE -->
+    <h2>14. What's Next</h2>
+    <p>If we keep working on this after the hackathon:</p>
+    <h3>Short-term</h3>
+    <ul>
+        <li>WhatsApp / SMS notifications (not everyone keeps their browser open)</li>
+        <li>Drug interaction checker using a public API</li>
+        <li>Export adherence reports as PDF for doctor visits</li>
+    </ul>
+    <h3>Medium-term</h3>
+    <ul>
+        <li>Prescription scanner with OCR — photo your prescription, auto-fill medicines</li>
+        <li>Family mode — manage meds for parents or kids from one account</li>
+        <li>Doctor dashboard for healthcare providers to monitor patients</li>
+    </ul>
+    <h3>Long-term</h3>
+    <ul>
+        <li>Smartwatch notifications</li>
+        <li>Multi-language support (Hindi, regional languages)</li>
+        <li>Hospital partnerships for post-discharge care</li>
+    </ul>
+
+    <!-- 15. CHALLENGES -->
+    <h2>15. Challenges We Faced</h2>
+
+    <p><strong>Getting notifications to work</strong> was the hardest part. Service Workers have a lot of quirks — separate thread, their own lifecycle, need HTTPS (or localhost) for testing. We spent quite some time getting the notification → action → API call flow working smoothly.</p>
+
+    <p><strong>The dual database approach</strong> meant writing every data function with an if/else. Not the most elegant, but it works and keeps things readable.</p>
+
+    <p><strong>Chart.js on mobile</strong> was trickier than expected. Default charts looked fine on desktop but cramped on phones. Took some back-and-forth with aspect ratios and font sizes.</p>
+
+    <p><strong>Dark mode across 5 CSS files</strong> required CSS variables everywhere from the start. If we'd hardcoded even a few colors, switching themes would've been painful.</p>
+
+    <h3>What we learned</h3>
+    <ul>
+        <li>A clear folder structure (routes, services, templates) saves headaches later</li>
+        <li>Demo mode is worth the extra effort — showing a working app without setup is huge at hackathons</li>
+        <li>PWAs are seriously underrated — installability and offline for almost free</li>
+        <li>Charts and streaks make boring things fun</li>
+        <li>Mobile-first isn't just a buzzword — the desktop version almost designs itself</li>
+    </ul>
+
+    <!-- 16. CONCLUSION -->
+    <h2>16. Final Thoughts</h2>
+
+    <div class="conclusion no-break">
+        <h3>MediTrack</h3>
+        <p>Half the world's patients don't take their meds properly — not because they don't care, but because they don't have the right tools. A simple, good-looking app that reminds, tracks, and shows progress can actually make a difference.</p>
+        <p>The app is fully functional right now. No placeholder screens, no "coming soon" sections. Everything works — create an account, add medicines, get reminders, see your charts.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>Built by MediTrack Team — Hackathon 2026</strong></p>
+    </div>
+
+</div>
+</body>
+</html>
